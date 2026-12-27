@@ -1,0 +1,26 @@
+{
+  "name": "实验室设备预约",
+  "appid": "__UNI__LABBOOKING",
+  "description": "校园实验室设备借用预约小程序",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "vueVersion": "3",
+  "mp-weixin": {
+    "appid": "wx3728a20627bfbb0c",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "enhance": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "permission": {},
+    "requiredPrivateInfos": []
+  },
+  "h5": {
+    "devServer": {
+      "port": 5173
+    }
+  }
+}

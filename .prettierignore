@@ -1,0 +1,8 @@
+node_modules/
+unpackage/
+.doc-validate-deps/
+*.docx
+*.zip
+*.png
+*.jpg
+*.log

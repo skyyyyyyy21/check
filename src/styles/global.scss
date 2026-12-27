@@ -1,0 +1,342 @@
+/* 文件说明：全局设计系统：主题变量、通用类与动效 */
+/* ============================================================
+   设计系统 · 实验室设备预约小程序
+   风格参考：玻璃拟态 / 低饱和深蓝 / 细边框 / 轻字体
+   ============================================================ */
+
+/* ---------- 主题变量：默认深色 ---------- */
+.theme-dark {
+  --bg: #080d1a;
+  --bg-2: #0b1220;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.075);
+  --surface-solid: #101a2c;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.26);
+  --text: #eaf0ff;
+  --text-2: #a3b1cc;
+  --text-3: #64748b;
+  --primary: #6d8cff;
+  --primary-deep: #3b5bdb;
+  --primary-soft: rgba(109, 140, 255, 0.16);
+  --accent: #22d3ee;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --shadow: 0 24rpx 64rpx rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 8rpx 24rpx rgba(0, 0, 0, 0.28);
+  --nav-bg: rgba(9, 14, 26, 0.82);
+  --aurora-1: rgba(59, 91, 219, 0.22);
+  --aurora-2: rgba(34, 211, 238, 0.1);
+  --aurora-3: rgba(129, 74, 245, 0.12);
+}
+
+/* ---------- 主题变量：浅色 ---------- */
+.theme-light {
+  --bg: #f4f6fb;
+  --bg-2: #eef1f8;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.96);
+  --surface-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #94a3b8;
+  --primary: #3b5bdb;
+  --primary-deep: #2d47ad;
+  --primary-soft: rgba(59, 91, 219, 0.1);
+  --accent: #0891b2;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #e11d48;
+  --shadow: 0 20rpx 56rpx rgba(15, 23, 42, 0.1);
+  --shadow-sm: 0 6rpx 20rpx rgba(15, 23, 42, 0.06);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --aurora-1: rgba(59, 91, 219, 0.1);
+  --aurora-2: rgba(34, 211, 238, 0.08);
+  --aurora-3: rgba(129, 74, 245, 0.06);
+}
+
+page {
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei',
+    sans-serif;
+  font-size: 28rpx;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 页面容器 ---------- */
+.page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 60% at 12% -8%, var(--aurora-1) 0%, transparent 58%),
+    radial-gradient(90% 50% at 100% 8%, var(--aurora-2) 0%, transparent 55%),
+    radial-gradient(80% 40% at 80% 100%, var(--aurora-3) 0%, transparent 60%), var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.page-pad {
+  padding-left: 36rpx;
+  padding-right: 36rpx;
+}
+
+.page-tab {
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 玻璃拟态容器 ---------- */
+.glass-card {
+  background: var(--surface);
+  border: 1rpx solid var(--border);
+  border-radius: 32rpx;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, var(--surface-2), var(--surface));
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  backdrop-filter: blur(30rpx);
+  -webkit-backdrop-filter: blur(30rpx);
+}
+
+.hairline {
+  height: 1rpx;
+  background: var(--border);
+}
+
+/* ---------- 文本层级 ---------- */
+.t-primary {
+  color: var(--text);
+}
+.t-secondary {
+  color: var(--text-2);
+}
+.t-muted {
+  color: var(--text-3);
+}
+.t-primary-color {
+  color: var(--primary);
+}
+
+.title-xl {
+  font-size: 56rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  line-height: 1.2;
+}
+.title-lg {
+  font-size: 40rpx;
+  font-weight: 650;
+  letter-spacing: -0.5rpx;
+}
+.title-md {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+.title-sm {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.text-xs {
+  font-size: 22rpx;
+}
+.text-sm {
+  font-size: 25rpx;
+}
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  box-shadow: 0 12rpx 30rpx rgba(59, 91, 219, 0.32);
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease;
+
+  &:active {
+    transform: scale(0.975);
+    opacity: 0.9;
+  }
+}
+
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 24rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--border-strong);
+  color: var(--text);
+  font-size: 30rpx;
+  font-weight: 500;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease;
+
+  &:active {
+    transform: scale(0.975);
+    background: var(--surface-2);
+  }
+}
+
+/* ---------- 标签 / 胶囊 ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--border);
+  color: var(--text-2);
+  font-size: 24rpx;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+
+  &.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+/* ---------- 布局工具 ---------- */
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+}
+.between {
+  justify-content: space-between;
+}
+.center {
+  justify-content: center;
+}
+.grow {
+  flex: 1;
+}
+.gap-8 {
+  gap: 8rpx;
+}
+.gap-12 {
+  gap: 12rpx;
+}
+.gap-16 {
+  gap: 16rpx;
+}
+.gap-24 {
+  gap: 24rpx;
+}
+
+/* ---------- 安全区 ---------- */
+.safe-top {
+  padding-top: var(--status-bar-height, 40rpx);
+}
+.safe-bottom {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+/* ---------- 隐藏 uni-app 原生 TabBar ---------- */
+/* H5 下即使 custom:true，uni-app 仍会渲染一层原生 tabBar（纯色背景＋文字），
+   它盖在自定义 TabBar 上方形成暗条并重复显示标签，这里统一隐藏，只保留自定义 TabBar。 */
+uni-tabbar,
+.uni-tabbar,
+.uni-tabbar-border,
+.uni-tabbar__bd,
+.uni-tabbar__item {
+  display: none !important;
+}
+
+/* ---------- 隐藏滚动条 ---------- */
+/* H5 下统一隐藏页面右侧原生滚动条，保留滚动功能 */
+html,
+body,
+uni-page-body,
+page,
+#app {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* uni-app 的 scroll-view 在 H5 下真正滚动的是内部 .uni-scroll-view，需单独隐藏 */
+.hide-scrollbar,
+.uni-scroll-view {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* ---------- 微光点 ---------- */
+.glow-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 16rpx var(--success);
+}
+
+/* ---------- 骨架屏动画 ---------- */
+@keyframes shimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+.shimmer {
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(24rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.float-in {
+  animation: floatIn 0.5s ease both;
+}

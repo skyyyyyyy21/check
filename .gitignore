@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.idea/
+.vscode/
+unpackage/
+
+# 工具与调试产物
+.doc-validate-deps/
+.playwright-cli/
+~$*.docx
+*.yaml
+*.png
+lab-equipment-booking-h5*.zip
+probe.txt
+

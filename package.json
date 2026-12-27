@@ -1,0 +1,39 @@
+{
+  "name": "lab-equipment-booking",
+  "version": "1.0.0",
+  "description": "校园实验室设备借用预约小程序 - 用户端前端框架",
+  "scripts": {
+    "dev:h5": "uni -p h5",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:h5": "uni build -p h5 && npm run readable:dist && npm run organize:dist && npm run format:dist",
+    "build:mp-weixin": "uni build -p mp-weixin",
+    "type-check": "vue-tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,vue,scss}\" \"scripts/*.js\" \"*.{json,ts,js}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,vue,scss}\" \"scripts/*.js\" \"*.{json,ts,js}\"",
+    "format:dist": "prettier --write --ignore-path .prettierignore \"dist/build/h5/**/*.{js,css}\"",
+    "readable:dist": "node scripts/readable-dist.js",
+    "organize:dist": "node scripts/organize-dist.js",
+    "annotate:src": "node scripts/annotate-source.js && npm run format"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-5030920261208003",
+    "@dcloudio/uni-components": "3.0.0-5030920261208003",
+    "@dcloudio/uni-h5": "3.0.0-5030920261208003",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5030920261208003",
+    "pinia": "^2.3.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "3.0.0-5030920261208003",
+    "@types/node": "^20.19.0",
+    "docx": "^9.16.2",
+    "prettier": "^3.10.3",
+    "sass": "^1.83.0",
+    "typescript": "~5.4.5",
+    "vite": "5.2.8",
+    "vue-tsc": "^2.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
