@@ -77,6 +77,27 @@
         "navigationStyle": "custom",
         "navigationBarTitleText": "管理后台"
       }
+    },
+    {
+      "path": "pages/admin/equipment",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "设备管理"
+      }
+    },
+    {
+      "path": "pages/admin/equipment-detail",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "设备详情"
+      }
+    },
+    {
+      "path": "pages/admin/equipment-form",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "设备编辑"
+      }
     }
   ],
   "globalStyle": {

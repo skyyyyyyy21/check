@@ -4,6 +4,9 @@ import type {
   AdminProfile,
   ApiResponse,
   Equipment,
+  EquipmentSavePayload,
+  EquipmentSpec,
+  EquipmentStatus,
   LoginPayload,
   LoginResult,
   RegisterPayload,
@@ -18,9 +21,56 @@ import { authConfig, isSchoolStudentId, isValidPhone } from '@/config/auth'
 import { registerMockHandlers } from '@/utils/request'
 import { accountDb } from './accounts'
 import { categories, currentUser, equipmentList, reservationList } from './data'
+import { equipmentDb } from './equipmentDb'
 
 const ok = <T>(data: T): ApiResponse<T> => ({ code: 0, message: 'ok', data })
 const fail = <T>(message: string): ApiResponse<T> => ({ code: 1, message, data: null as T })
+
+/** 将请求参数归一化为设备保存载荷，避免非法值进入 Mock 数据 */
+function parseEquipmentPayload(params: Record<string, unknown>): EquipmentSavePayload {
+  const rawSpecs = Array.isArray(params.specs) ? (params.specs as EquipmentSpec[]) : []
+  const rawTags = Array.isArray(params.tags) ? (params.tags as string[]) : []
+  const rawStatus = String(params.status || '')
+  const status: EquipmentStatus = ['available', 'busy', 'maintenance'].includes(rawStatus)
+    ? (rawStatus as EquipmentStatus)
+    : 'available'
+
+  return {
+    name: String(params.name || '').trim(),
+    model: String(params.model || '').trim(),
+    categoryId: String(params.categoryId || '').trim(),
+    status,
+    location: String(params.location || '').trim(),
+    department: String(params.department || '').trim(),
+    stock: Math.max(0, Number(params.stock) || 0),
+    available: Math.max(0, Number(params.available) || 0),
+    rating: Math.min(5, Math.max(0, Number(params.rating) || 0)),
+    description: String(params.description || '').trim(),
+    specs: rawSpecs
+      .filter((spec) => spec && String(spec.label || '').trim() && String(spec.value || '').trim())
+      .map((spec) => ({ label: String(spec.label).trim(), value: String(spec.value).trim() })),
+    tags: rawTags.map((tag) => String(tag).trim()).filter(Boolean)
+  }
+}
+
+/** 设备保存前校验，返回空串表示通过 */
+function validateEquipment(payload: EquipmentSavePayload): string {
+  if (!payload.name) return '请填写设备名称'
+  if (!payload.model) return '请填写设备型号'
+  if (!categories.some((item) => item.id === payload.categoryId)) return '请选择有效的设备分类'
+  if (!payload.location) return '请填写存放位置'
+  if (!payload.department) return '请填写所属实验室'
+  if (payload.stock <= 0) return '设备总数需大于 0'
+  if (payload.available > payload.stock) return '可借数量不能超过设备总数'
+  if (payload.available === 0 && payload.status === 'available') {
+    return '「可借用」状态下可借数量需大于 0'
+  }
+  if (payload.available > 0 && payload.status !== 'available') {
+    return '「已借出」或「维护中」状态下可借数量应为 0'
+  }
+  if (!payload.description) return '请填写设备说明'
+  return ''
+}
 
 registerMockHandlers({
   'equipment/categories': () => ok(categories),
@@ -180,6 +230,38 @@ registerMockHandlers({
     item.status = payload.status
     item.reviewRemark = payload.remark?.trim()
     return ok(true)
+  },
+
+  'admin/equipment/list': () => ok(equipmentDb.all()),
+
+  'admin/equipment/detail': (params) => {
+    const item = equipmentDb.find(String(params.id || ''))
+    return item ? ok(item) : fail<Equipment>('设备不存在')
+  },
+
+  'admin/equipment/create': (params) => {
+    const payload = parseEquipmentPayload(params)
+    const message = validateEquipment(payload)
+    if (message) return fail<Equipment>(message)
+    return ok(equipmentDb.create(payload))
+  },
+
+  'admin/equipment/update': (params) => {
+    const id = String(params.id || '')
+    const payload = parseEquipmentPayload(params)
+    const message = validateEquipment(payload)
+    if (message) return fail<Equipment>(message)
+    const item = equipmentDb.update(id, payload)
+    return item ? ok(item) : fail<Equipment>('设备不存在')
+  },
+
+  'admin/equipment/delete': (params) => {
+    const id = String(params.id || '')
+    const inUse = reservationList.some(
+      (item) => item.equipmentId === id && ['pending', 'approved'].includes(item.status)
+    )
+    if (inUse) return fail<boolean>('该设备存在进行中的预约，暂不可删除')
+    return equipmentDb.remove(id) ? ok(true) : fail<boolean>('设备不存在')
   },
 
   'user/profile': (params) => {
