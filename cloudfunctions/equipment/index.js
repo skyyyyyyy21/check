@@ -1,13 +1,20 @@
 /**
  * 云函数：equipment
  * 负责设备分类、设备列表、设备详情
- * 入参：event.action 为 'categories' | 'list' | 'detail'
+ * 兼容前端传入 'categories' 或 'equipment/categories'
  *
  * 依赖集合：categories、equipment
  */
 const { cloud, ok, fail, handle, getDb, stripId } = require('./_shared')
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
+
+/** 保留原字段，同时保证有 id（_id 兜底） */
+function normalizeDoc(doc) {
+  if (!doc) return doc
+  const rest = stripId(doc)
+  return { ...rest, id: rest.id || doc._id || '' }
+}
 
 /** 给设备补 categoryName（数据库漏存时兜底） */
 async function attachCategoryName(list) {
@@ -19,6 +26,7 @@ async function attachCategoryName(list) {
   })
   return list.map((item) => ({
     ...item,
+    id: item.id || item._id || '',
     categoryName: item.categoryName || nameMap[item.categoryId] || ''
   }))
 }
@@ -26,12 +34,7 @@ async function attachCategoryName(list) {
 const handlers = {
   categories: async () => {
     const { data } = await getDb().collection('categories').limit(100).get()
-    return ok(
-      data.map((doc) => {
-        const rest = stripId(doc)
-        return { ...rest, id: rest.id || doc._id }
-      })
-    )
+    return ok(data.map(normalizeDoc))
   },
 
   list: async (event) => {
@@ -51,7 +54,7 @@ const handlers = {
       .limit(100)
       .get()
 
-    let list = await attachCategoryName(data.map(stripId))
+    let list = await attachCategoryName(data.map(normalizeDoc))
 
     if (keyword) {
       list = list.filter((item) => {
@@ -72,15 +75,31 @@ const handlers = {
   },
 
   detail: async (event) => {
-    const id = String(event.id || '').trim()
+    const id = String(event.id || event._id || '').trim()
     if (!id) return fail('设备 ID 不能为空')
 
-    const { data } = await getDb().collection('equipment').where({ id }).limit(1).get()
+    // 先按业务字段 id 查
+    let { data } = await getDb().collection('equipment').where({ id }).limit(1).get()
+
+    // 再兼容按 _id 查
+    if (!data.length) {
+      try {
+        const res = await getDb().collection('equipment').doc(id).get()
+        if (res.data) data = [res.data]
+      } catch (e) {
+        // 忽略 doc 查询异常
+      }
+    }
+
     if (!data.length) return fail('设备不存在')
 
-    const [equipment] = await attachCategoryName([stripId(data[0])])
+    const [equipment] = await attachCategoryName([normalizeDoc(data[0])])
     return ok(equipment)
   }
 }
 
-exports.main = async (event) => handle(handlers, event)
+exports.main = async (event) => {
+  const rawAction = String(event.action || '').trim()
+  const action = rawAction.split('/').pop()
+  return handle(handlers, { ...event, action, rawAction })
+}

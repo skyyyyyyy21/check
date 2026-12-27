@@ -1,9 +1,13 @@
 {
-  "name": "equipment",
-  "version": "1.0.0",
-  "description": "设备分类、列表与详情查询云函数",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "~2.6.3"
-  }
+    "name":  "equipment",
+    "version":  "1.0.0",
+    "description":  "equipment cloud function",
+    "main":  "index.js",
+    "dependencies":  {
+                         "wx-server-sdk":  "~2.6.3",
+                         "sax":  "1.8.1"
+                     },
+    "overrides":  {
+                      "sax":  "1.8.1"
+                  }
 }

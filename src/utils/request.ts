@@ -10,7 +10,7 @@ export type BackendMode = 'mock' | 'cloud' | 'http'
  * 页面与业务代码无需改动。
  */
 export const backendConfig = {
-  mode: 'mock' as BackendMode,
+  mode: 'cloud' as BackendMode,
   // 微信云开发环境 ID，例如 'lab-booking-8gxxxxx'
   cloudEnv: 'inadequate-raven-d1eelr951d2c670',
   // HTTP 服务根地址，例如 'https://api.example.com'
@@ -94,8 +94,8 @@ export async function request<T>(options: RequestOptions): Promise<T> {
       method: 'POST',
       header: { 'Content-Type': 'application/json' },
       data,
-      success: (res) => resolve(unwrap<T>(res.data as ApiResponse<T>)),
-      fail: (err) => reject(err)
+      success: (res: { data: unknown }) => resolve(unwrap<T>(res.data as ApiResponse<T>)),
+      fail: (err: unknown) => reject(err)
     })
   })
 }

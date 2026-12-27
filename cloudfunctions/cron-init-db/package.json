@@ -1,9 +1,13 @@
 {
-  "name": "cron-init-db",
-  "version": "1.0.0",
-  "description": "一次性初始化脚本：导入分类、设备、演示账号与管理员",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "~2.6.3"
-  }
+    "name":  "cron-init-db",
+    "version":  "1.0.0",
+    "description":  "cron-init-db cloud function",
+    "main":  "index.js",
+    "dependencies":  {
+                         "wx-server-sdk":  "~2.6.3",
+                         "sax":  "1.8.1"
+                     },
+    "overrides":  {
+                      "sax":  "1.8.1"
+                  }
 }

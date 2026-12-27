@@ -3,8 +3,7 @@
  * 负责预约列表、创建预约、取消预约
  * 入参：event.action 为 'list' | 'create' | 'cancel'
  *
- * 依赖集合：reservations、equipment
- * 业务规则见 README 第 3 节与接口文档
+ * 依赖集合：reservations、equipment、accounts
  */
 const { cloud, ok, fail, handle, getDb, stripId, isValidPhone, nowText } = require('./_shared')
 
@@ -24,6 +23,25 @@ async function nextReservationId() {
 /** 判断两个时间段是否重叠：[start, end) */
 function isTimeOverlap(aStart, aEnd, bStart, bEnd) {
   return aStart < bEnd && bStart < aEnd
+}
+
+/** 解析联系方式：兼容 contactPhone / phone / contact，缺失时从 accounts 补全 */
+async function resolveContactPhone(event, studentId) {
+  let contactPhone = String(
+    event.contactPhone || event.phone || event.contact || event.mobile || ''
+  ).trim()
+
+  if (!contactPhone && studentId) {
+    const { data } = await getDb()
+      .collection('accounts')
+      .where({ studentId })
+      .limit(1)
+      .get()
+    if (data && data.length) {
+      contactPhone = String(data[0].phone || '').trim()
+    }
+  }
+  return contactPhone
 }
 
 const handlers = {
@@ -52,7 +70,6 @@ const handlers = {
     const startTime = String(event.startTime || '').trim()
     const endTime = String(event.endTime || '').trim()
     const purpose = String(event.purpose || '').trim()
-    const contactPhone = String(event.contactPhone || '').trim()
     const remark = event.remark ? String(event.remark).trim() : ''
 
     if (!studentId) return fail('缺少预约人学号')
@@ -63,6 +80,8 @@ const handlers = {
     }
     if (startTime >= endTime) return fail('结束时间必须晚于开始时间')
     if (!purpose) return fail('请填写借用用途')
+
+    const contactPhone = await resolveContactPhone(event, studentId)
     if (!isValidPhone(contactPhone)) return fail('联系方式格式不正确')
 
     const { data: equipData } = await getDb()
@@ -127,6 +146,21 @@ const handlers = {
     const item = data[0]
     if (item.status !== 'pending') return fail('仅待审核的预约可以取消')
 
+    // 取消后恢复设备可借库存（如果有 equipmentId）
+    if (item.equipmentId) {
+      const { data: equipData } = await getDb()
+        .collection('equipment')
+        .where({ id: item.equipmentId })
+        .limit(1)
+        .get()
+      if (equipData.length) {
+        const eq = equipData[0]
+        const available =
+          typeof eq.available === 'number' ? Math.min((eq.stock || eq.available + 1), eq.available + 1) : 0
+        await getDb().collection('equipment').doc(eq._id).update({ data: { available } })
+      }
+    }
+
     await getDb()
       .collection('reservations')
       .doc(item._id)
@@ -136,4 +170,8 @@ const handlers = {
   }
 }
 
-exports.main = async (event) => handle(handlers, event)
+exports.main = async (event) => {
+  const rawAction = String((event && event.action) || '').trim()
+  const action = rawAction.split('/').pop()
+  return handle(handlers, { ...event, action, rawAction })
+}

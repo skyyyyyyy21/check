@@ -183,4 +183,8 @@ const handlers = {
   }
 }
 
-exports.main = async (event) => handle(handlers, event)
+exports.main = async (event) => {
+  const rawAction = String((event && event.action) || '').trim()
+  const action = rawAction.split('/').pop()
+  return handle(handlers, { ...event, action, rawAction })
+}

@@ -1,9 +1,13 @@
 {
-  "name": "reservation",
-  "version": "1.0.0",
-  "description": "预约列表、创建与取消云函数",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "~2.6.3"
-  }
+    "name":  "reservation",
+    "version":  "1.0.0",
+    "description":  "reservation cloud function",
+    "main":  "index.js",
+    "dependencies":  {
+                         "wx-server-sdk":  "~2.6.3",
+                         "sax":  "1.8.1"
+                     },
+    "overrides":  {
+                      "sax":  "1.8.1"
+                  }
 }
