@@ -78,6 +78,10 @@ async function review(item: Reservation, status: 'approved' | 'rejected') {
   }
 }
 
+function goEquipment() {
+  uni.navigateTo({ url: '/pages/admin/equipment' })
+}
+
 function logout() {
   uni.showModal({
     title: '退出登录',
@@ -127,6 +131,19 @@ onMounted(loadList)
           <text class="summary-value">审核</text>
           <text class="text-xs t-muted">通过 / 驳回</text>
         </view>
+      </view>
+
+      <view class="section-head row between">
+        <text class="title-md">管理功能</text>
+        <text class="text-xs t-muted">设备与预约</text>
+      </view>
+      <view class="entry glass-card row gap-16" @tap="goEquipment">
+        <view class="entry-icon">⌘</view>
+        <view class="col grow entry-text">
+          <text class="title-sm">设备管理</text>
+          <text class="text-xs t-muted">查看、添加与维护全部设备信息</text>
+        </view>
+        <text class="entry-arrow">›</text>
       </view>
 
       <scroll-view scroll-x class="tabs hide-scrollbar">
@@ -225,6 +242,37 @@ onMounted(loadList)
   width: 1rpx;
   height: 52rpx;
   background: var(--border);
+}
+.section-head {
+  margin-top: 36rpx;
+  margin-bottom: 20rpx;
+}
+.entry {
+  padding: 24rpx;
+  &:active {
+    opacity: 0.8;
+  }
+}
+.entry-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 22rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1rpx solid var(--border);
+}
+.entry-text {
+  gap: 6rpx;
+}
+.entry-arrow {
+  font-size: 40rpx;
+  color: var(--text-3);
+  line-height: 1;
 }
 .tabs {
   margin-top: 32rpx;

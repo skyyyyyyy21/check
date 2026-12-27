@@ -33,6 +33,22 @@ export interface Equipment {
   tags: string[]
 }
 
+/** 新增 / 编辑设备表单载荷：编号、分类文案与视觉标记由后端补全 */
+export interface EquipmentSavePayload {
+  name: string
+  model: string
+  categoryId: string
+  status: EquipmentStatus
+  location: string
+  department: string
+  stock: number
+  available: number
+  rating: number
+  description: string
+  specs: EquipmentSpec[]
+  tags: string[]
+}
+
 export interface Reservation {
   id: string
   studentId: string

@@ -5,6 +5,7 @@ import type {
   Category,
   Equipment,
   EquipmentQuery,
+  EquipmentSavePayload,
   LoginPayload,
   LoginResult,
   RegisterPayload,
@@ -76,6 +77,26 @@ export const api = {
       action: 'admin/review',
       data: payload as unknown as Record<string, unknown>
     }),
+
+  adminEquipmentList: () => request<Equipment[]>({ action: 'admin/equipment/list' }),
+
+  adminEquipmentDetail: (id: string) =>
+    request<Equipment>({ action: 'admin/equipment/detail', data: { id } }),
+
+  adminCreateEquipment: (payload: EquipmentSavePayload) =>
+    request<Equipment>({
+      action: 'admin/equipment/create',
+      data: payload as unknown as Record<string, unknown>
+    }),
+
+  adminUpdateEquipment: (id: string, payload: EquipmentSavePayload) =>
+    request<Equipment>({
+      action: 'admin/equipment/update',
+      data: { id, ...payload } as unknown as Record<string, unknown>
+    }),
+
+  adminDeleteEquipment: (id: string) =>
+    request<boolean>({ action: 'admin/equipment/delete', data: { id } }),
 
   getProfile: (studentId?: string) =>
     request<UserProfile>({ action: 'user/profile', data: studentId ? { studentId } : {} }),
