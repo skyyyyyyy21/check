@@ -15,3 +15,7 @@ unpackage/
 lab-equipment-booking-h5*.zip
 probe.txt
 
+# 云函数依赖目录
+cloudfunctions/*/node_modules/
+
+

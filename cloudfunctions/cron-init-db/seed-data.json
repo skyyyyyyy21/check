@@ -1,0 +1,71 @@
+{
+  "categories": [
+    { "id": "electronic", "name": "电子测量", "glyph": "◈", "accent": "#6d8cff" },
+    { "id": "computing", "name": "计算设备", "glyph": "▣", "accent": "#a78bfa" },
+    { "id": "mechanical", "name": "机械工具", "glyph": "⌘", "accent": "#fbbf24" },
+    { "id": "optics", "name": "光学器材", "glyph": "◎", "accent": "#22d3ee" }
+  ],
+  "equipment": [
+    {
+      "id": "EQ-1001",
+      "name": "数字示波器",
+      "model": "DSO-2104",
+      "categoryId": "electronic",
+      "categoryName": "电子测量",
+      "glyph": "◈",
+      "accent": "#6d8cff",
+      "status": "available",
+      "location": "实验楼 A301",
+      "department": "电子工程实验室",
+      "stock": 8,
+      "available": 5,
+      "rating": 4.9,
+      "description": "四通道数字存储示波器，带宽 100MHz，适用于电路信号观测与波形分析，配备自动测量与波形存储功能。",
+      "specs": [
+        { "label": "带宽", "value": "100 MHz" },
+        { "label": "通道数", "value": "4 通道" },
+        { "label": "采样率", "value": "1 GSa/s" },
+        { "label": "显示屏", "value": "7 英寸 TFT" }
+      ],
+      "tags": ["高精度", "波形存储", "自动测量"]
+    },
+    {
+      "id": "EQ-1002",
+      "name": "精密万用表",
+      "model": "UT-61E",
+      "categoryId": "electronic",
+      "categoryName": "电子测量",
+      "glyph": "◈",
+      "accent": "#6d8cff",
+      "status": "available",
+      "location": "实验楼 A301",
+      "department": "电子工程实验室",
+      "stock": 12,
+      "available": 9,
+      "rating": 4.8,
+      "description": "五位半高精度数字万用表，支持电压、电流、电阻及通断测量，适合精密电路调试。",
+      "specs": [
+        { "label": "精度", "value": "5½ 位" },
+        { "label": "直流电压", "value": "1000 V" },
+        { "label": "电阻量程", "value": "100 MΩ" },
+        { "label": "通信", "value": "USB / RS232" }
+      ],
+      "tags": ["五位半", "自动量程", "数据记录"]
+    }
+  ],
+  "accounts": [
+    {
+      "studentId": "202401180032",
+      "phone": "13800138000",
+      "password": "123456",
+      "profile": {
+        "name": "林同学",
+        "college": "计算机与信息工程学院",
+        "avatarText": "林",
+        "borrowCount": 12,
+        "creditScore": 98
+      }
+    }
+  ],
+  "admins": [{ "username": "admin", "password": "admin123", "name": "实验室管理员" }]
+}
