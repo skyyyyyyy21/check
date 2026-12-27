@@ -267,6 +267,12 @@ function buildEquipmentPayload(payload) {
 
 exports.main = async (event) => {
   const rawAction = String((event && event.action) || '').trim()
-  const action = rawAction.split('/').pop()
+  let action = rawAction
+
+  // 只去掉最前面的 admin/，保留 equipment/list 这种多级 action
+  if (action.startsWith('admin/')) {
+    action = action.slice('admin/'.length)
+  }
+
   return handle(handlers, { ...event, action, rawAction })
 }
